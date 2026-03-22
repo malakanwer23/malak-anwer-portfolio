@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Malak Anwer — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#08080f;--bg2:#0d0d18;--card:#12121f;--card2:#1a1a2c;
+  --accent:#c084fc;--a2:#818cf8;--a3:#38bdf8;
+  --text:#f0eeff;--text2:#9490be;--text3:#3e3c5a;
+  --border:rgba(192,132,252,0.1);--border2:rgba(192,132,252,0.22);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px;}
+nav{position:fixed;top:0;left:0;width:100%;z-index:200;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(24px);background:rgba(8,8,15,0.8);border-bottom:1px solid var(--border);}
+.logo{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:4px;color:var(--accent);}
+.nav-links{display:flex;gap:2.2rem;}
+.nav-links a{color:var(--text3);text-decoration:none;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s;}
+.nav-links a:hover{color:var(--accent);}
+#hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+#starCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;max-width:1080px;width:100%;padding:0 3rem;}
+.hero-text{display:flex;flex-direction:column;gap:1.3rem;}
+.badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(192,132,252,0.07);border:1px solid rgba(192,132,252,0.18);color:var(--accent);font-size:0.68rem;letter-spacing:3px;padding:0.38rem 1rem;border-radius:100px;width:fit-content;text-transform:uppercase;}
+.pulse{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(0.6);}}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,4.5vw,4.8rem);font-weight:800;line-height:1;letter-spacing:-3px;}
+.hero-name span{display:block;background:linear-gradient(135deg,#c084fc 0%,#818cf8 55%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-role{color:var(--text2);font-size:0.95rem;font-weight:300;line-height:1.8;max-width:400px;}
+.hero-role strong{color:var(--text);font-weight:500;}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-p{background:var(--accent);color:#08080f;padding:0.72rem 1.8rem;border-radius:100px;font-weight:500;font-size:0.88rem;text-decoration:none;transition:all 0.3s;font-family:'DM Sans',sans-serif;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(192,132,252,0.35);}
+.btn-o{background:transparent;color:var(--text2);padding:0.72rem 1.8rem;border-radius:100px;font-weight:500;font-size:0.88rem;text-decoration:none;border:1px solid var(--border2);transition:all 0.3s;font-family:'DM Sans',sans-serif;}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);}
+.canvas-wrap{display:flex;flex-direction:column;align-items:center;gap:0.6rem;}
+#heroCanvas{cursor:grab;}
+#heroCanvas:active{cursor:grabbing;}
+.drag-hint{font-size:0.63rem;letter-spacing:3px;color:var(--text3);text-transform:uppercase;}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text3);font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;}
+.scroll-bar{width:1px;height:38px;background:linear-gradient(to bottom,var(--accent),transparent);animation:sb 2s ease-in-out infinite;}
+@keyframes sb{0%,100%{opacity:0.3;}50%{opacity:1;}}
+.sec{padding:7rem 3rem;max-width:1080px;margin:0 auto;}
+.sec-lbl{font-size:0.68rem;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:0.55rem;}
+.sec-h{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-1.5px;margin-bottom:0.6rem;}
+.sec-bar{width:44px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);margin-bottom:3.5rem;}
+.divider{border:none;border-top:1px solid var(--border);max-width:1080px;margin:0 auto;}
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:start;}
+.about-p{color:var(--text2);line-height:1.95;font-weight:300;font-size:0.97rem;}
+.about-p+.about-p{margin-top:0.9rem;}
+.about-p strong{color:var(--text);font-weight:500;}
+.stats{display:flex;flex-direction:column;gap:0.8rem;}
+.stat{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;transition:border-color 0.3s;}
+.stat:hover{border-color:var(--border2);}
+.stat-n{font-family:'Syne',sans-serif;font-size:1.55rem;font-weight:800;color:var(--accent);min-width:64px;}
+.stat-l{font-size:0.75rem;color:var(--text3);line-height:1.4;}
+.edu{background:var(--card2);border:1px solid var(--border);border-radius:22px;padding:2.4rem;position:relative;overflow:hidden;transition:border-color 0.3s;}
+.edu:hover{border-color:var(--border2);}
+.edu::after{content:'';position:absolute;top:-70px;right:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,0.06),transparent 70%);}
+.edu-uni{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;color:var(--accent);margin-bottom:0.3rem;}
+.edu-deg{font-size:0.97rem;color:var(--text);margin-bottom:0.3rem;}
+.edu-info{font-size:0.82rem;color:var(--text3);}
+.gpa-badge{display:inline-block;margin-top:1rem;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);color:var(--a3);font-size:0.78rem;padding:0.28rem 1rem;border-radius:100px;font-weight:500;}
+.edu-tags{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1.4rem;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1rem;}
+.sg{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:1.35rem;transition:all 0.3s;}
+.sg:hover{border-color:var(--border2);transform:translateY(-3px);}
+.sg-t{font-size:0.65rem;letter-spacing:2.5px;color:var(--accent);text-transform:uppercase;margin-bottom:0.9rem;font-weight:500;}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.tag{background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text2);font-size:0.73rem;padding:0.2rem 0.62rem;border-radius:100px;transition:all 0.25s;}
+.tag:hover{background:rgba(192,132,252,0.1);border-color:var(--border2);color:var(--accent);}
+.timeline{position:relative;padding-left:1.8rem;}
+.timeline::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--accent),transparent);}
+.ti{position:relative;margin-bottom:2.4rem;}
+.ti-dot{position:absolute;left:-23px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 10px rgba(192,132,252,0.5);}
+.ti-date{font-size:0.67rem;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:0.25rem;}
+.ti-role{font-family:'Syne',sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:0.15rem;}
+.ti-org{font-size:0.8rem;color:var(--text3);margin-bottom:0.7rem;}
+.ti-list{list-style:none;color:var(--text2);font-size:0.85rem;line-height:1.95;}
+.ti-list li::before{content:'→ ';color:var(--accent);}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem;}
+.proj{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:1.8rem;transition:all 0.3s;position:relative;overflow:hidden;}
+.proj::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,132,252,0.04),transparent);opacity:0;transition:opacity 0.3s;}
+.proj:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,0.4);}
+.proj:hover::before{opacity:1;}
+.proj-tag{font-size:0.65rem;letter-spacing:2px;color:var(--a3);text-transform:uppercase;margin-bottom:0.65rem;}
+.proj-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:0.45rem;}
+.proj-desc{color:var(--text2);font-size:0.83rem;line-height:1.78;}
+.proj-m{display:inline-block;background:rgba(192,132,252,0.09);border:1px solid rgba(192,132,252,0.18);color:var(--accent);font-size:0.7rem;padding:0.18rem 0.65rem;border-radius:100px;margin-top:1rem;font-weight:500;}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;}
+.srv{background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:1.9rem 1.4rem;text-align:center;transition:all 0.3s;}
+.srv:hover{border-color:var(--border2);transform:translateY(-4px);}
+.srv-icon{width:46px;height:46px;border-radius:13px;background:rgba(192,132,252,0.08);border:1px solid rgba(192,132,252,0.18);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.25rem;}
+.srv-t{font-family:'Syne',sans-serif;font-size:0.93rem;font-weight:700;margin-bottom:0.45rem;}
+.srv-d{color:var(--text2);font-size:0.78rem;line-height:1.72;}
+#cta{text-align:center;padding:8rem 3rem;}
+.cta-wrap{max-width:560px;margin:0 auto;}
+.cta-h{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;letter-spacing:-2px;line-height:1.05;margin-bottom:1rem;}
+.cta-h span{background:linear-gradient(135deg,var(--accent),var(--a3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cta-sub{color:var(--text2);margin-bottom:2rem;font-size:0.97rem;line-height:1.75;}
+.cta-email{display:inline-block;color:var(--accent);font-size:0.97rem;text-decoration:none;margin-bottom:2rem;transition:opacity 0.3s;}
+.cta-email:hover{opacity:0.6;}
+#ty{background:var(--bg2);padding:5rem 3rem;text-align:center;}
+.ty-h{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;letter-spacing:-1px;margin-bottom:0.5rem;}
+.ty-sub{color:var(--text2);margin-bottom:2rem;font-size:0.9rem;}
+.socials{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;}
+.soc{background:var(--card2);border:1px solid var(--border);color:var(--text2);text-decoration:none;padding:0.52rem 1.15rem;border-radius:100px;font-size:0.8rem;transition:all 0.3s;}
+.soc:hover{border-color:var(--accent);color:var(--accent);}
+.footer{margin-top:3rem;color:var(--text3);font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.show{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}.nav-links{display:none;}
+  .hero-inner{grid-template-columns:1fr;text-align:center;padding:0 1.5rem;gap:2rem;}
+  .hero-text{align-items:center;}.hero-role{max-width:100%;}
+  .sec{padding:5rem 1.5rem;}
+  .about-grid{grid-template-columns:1fr;}
+  #heroCanvas{width:260px;height:260px;}
+  #cta,#ty{padding:4rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">M · A</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#cta">Contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <canvas id="starCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text reveal">
+      <div class="badge"><div class="pulse"></div>Available for opportunities</div>
+      <h1 class="hero-name">Malak<span>Anwer</span></h1>
+      <p class="hero-role"><strong>Software Engineer</strong> &amp; <strong>Front-End Developer</strong><br/>Building real-world apps, games &amp; elegant digital experiences.</p>
+      <div class="btns">
+        <a href="#cta" class="btn-p">Let's Connect</a>
+        <a href="#projects" class="btn-o">See My Work</a>
+      </div>
+    </div>
+    <div class="canvas-wrap reveal d2">
+      <canvas id="heroCanvas" width="340" height="340"></canvas>
+      <div class="drag-hint">drag to rotate</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>scroll</span><div class="scroll-bar"></div></div>
+</section>
+
+<hr class="divider"/>
+
+<section class="sec" id="about">
+  <div class="reveal"><div class="sec-lbl">Who I Am</div><h2 class="sec-h">About Me</h2><div class="sec-bar"></div></div>
+  <div class="about-grid">
+    <div class="reveal d1">
+      <p class="about-p">Hi! I'm <strong>Malak</strong>, a Computer Science student at <strong>Ain Shams University</strong>, specializing in Software Engineering with a GPA of <strong>3.85 / 4.0</strong>.</p>
+      <p class="about-p">I love turning ideas into real digital experiences — from building <strong>2D games with C++ &amp; SFML</strong> to designing databases, crafting responsive websites, and prototyping AI chatbots.</p>
+      <p class="about-p">Driven by creativity, clean code, and the constant desire to learn. When I'm not coding, you'll find me drawing, playing basketball, or exploring AI &amp; ML.</p>
+    </div>
+    <div class="stats reveal d2">
+      <div class="stat"><div class="stat-n">3.85</div><div class="stat-l">GPA / 4.0</div></div>
+      <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Projects Shipped</div></div>
+      <div class="stat"><div class="stat-n">Top 5</div><div class="stat-l">Hackathon Ranking</div></div>
+      <div class="stat"><div class="stat-n">Top 10</div><div class="stat-l">Science Fair / 50 Teams</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section class="sec" id="education">
+  <div class="reveal"><div class="sec-lbl">Academic Background</div><h2 class="sec-h">Education</h2><div class="sec-bar"></div></div>
+  <div class="edu reveal d1">
+    <div class="edu-uni">Ain Shams University</div>
+    <div class="edu-deg">B.Sc. Computer Science — Software Engineering Department</div>
+    <div class="edu-info">Second Year &nbsp;·&nbsp; Sep 2024 – Jul 2028 &nbsp;·&nbsp; Cairo, Egypt</div>
+    <div class="gpa-badge">✦ GPA: 3.85 / 4.0</div>
+    <div class="edu-tags">
+      <span class="tag">Software Engineering</span><span class="tag">OOP &amp; Design Patterns</span>
+      <span class="tag">Database Systems</span><span class="tag">Algorithms</span>
+      <span class="tag">Web Development</span><span class="tag">Game Development</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section class="sec" id="skills">
+  <div class="reveal"><div class="sec-lbl">What I Work With</div><h2 class="sec-h">Skills</h2><div class="sec-bar"></div></div>
+  <div class="skills-grid reveal d1">
+    <div class="sg"><div class="sg-t">Languages</div><div class="tags"><span class="tag">C++</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PL/SQL</span></div></div>
+    <div class="sg"><div class="sg-t">Tools &amp; Platforms</div><div class="tags"><span class="tag">SFML</span><span class="tag">Git &amp; GitHub</span><span class="tag">Figma</span><span class="tag">Visual Studio</span><span class="tag">Oracle DB</span><span class="tag">draw.io</span></div></div>
+    <div class="sg"><div class="sg-t">Concepts</div><div class="tags"><span class="tag">OOP</span><span class="tag">Data Structures</span><span class="tag">ERD Design</span><span class="tag">Responsive Design</span><span class="tag">Game Dev</span><span class="tag">UI/UX</span></div></div>
+    <div class="sg"><div class="sg-t">Soft Skills</div><div class="tags"><span class="tag">Leadership</span><span class="tag">Teamwork</span><span class="tag">Problem Solving</span><span class="tag">Critical Thinking</span><span class="tag">Creativity</span></div></div>
+    <div class="sg"><div class="sg-t">Certifications</div><div class="tags"><span class="tag">Intro to Cybersecurity</span><span class="tag">MOS 2021/2023</span><span class="tag">Digital Literacy</span><span class="tag">Web Dev Fundamentals</span></div></div>
+    <div class="sg"><div class="sg-t">Interests</div><div class="tags"><span class="tag">AI &amp; ML</span><span class="tag">Game Dev</span><span class="tag">Drawing</span><span class="tag">Basketball</span><span class="tag">Volunteering</span></div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section class="sec" id="experience">
+  <div class="reveal"><div class="sec-lbl">Journey</div><h2 class="sec-h">Experience</h2><div class="sec-bar"></div></div>
+  <div class="timeline reveal d1">
+    <div class="ti"><div class="ti-dot"></div><div class="ti-date">2025 — Present</div><div class="ti-role">Freelance Front-End Developer</div><div class="ti-org">Independent</div><ul class="ti-list"><li>Developed and delivered responsive landing pages for clients</li><li>Translated client requirements into clean, user-friendly web interfaces</li><li>Focused on layout structure, usability &amp; performance optimization</li></ul></div>
+    <div class="ti"><div class="ti-dot"></div><div class="ti-date">2025</div><div class="ti-role">Well Spring Training Program</div><div class="ti-org">Leadership &amp; Teamwork Program</div><ul class="ti-list"><li>Completed 3-month program focused on leadership &amp; problem-solving</li><li>Led a 5-member team to develop a community-focused solution</li><li>Developed conflict resolution strategies applied in real-life group projects</li></ul></div>
+    <div class="ti"><div class="ti-dot"></div><div class="ti-date">Sep 2024</div><div class="ti-role">Research Participant</div><div class="ti-org">Summer@AUC Research Institute — USAID Egyptian Pioneer</div><ul class="ti-list"><li>Contributed to 2 innovation &amp; technology research projects</li><li>Collaborated with a team of 15 students and mentors</li><li>Gained experience in research methodologies &amp; technical writing</li></ul></div>
+    <div class="ti"><div class="ti-dot"></div><div class="ti-date">Feb 2024</div><div class="ti-role">Participant — Science Innovation Fair</div><div class="ti-org">University Competition</div><ul class="ti-list"><li>Ranked Top 10 out of 50 competing projects</li><li>Presented tech innovation idea to a panel of 10 judges</li><li>Prototyped with a 3-member team in under 2 weeks</li></ul></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section class="sec" id="projects">
+  <div class="reveal"><div class="sec-lbl">What I Built</div><h2 class="sec-h">Projects</h2><div class="sec-bar"></div></div>
+  <div class="proj-grid reveal d1">
+    <div class="proj"><div class="proj-tag">C++ · SFML · Game Dev</div><div class="proj-name">2D Game — 5 Levels</div><div class="proj-desc">Full 2D game with 5 levels, multiple enemy AI behaviors, animations, and user interaction. User tested by 20+ peers.</div><span class="proj-m">30% faster load time</span></div>
+    <div class="proj"><div class="proj-tag">Oracle · SQL · PL/SQL</div><div class="proj-name">Database Management System</div><div class="proj-desc">Designed and implemented a full DB system using Oracle Database with Forms interface and ERD using draw.io.</div><span class="proj-m">Full CRUD System</span></div>
+    <div class="proj"><div class="proj-tag">HTML · CSS · JavaScript</div><div class="proj-name">Personal Portfolio Website</div><div class="proj-desc">Responsive personal portfolio showcasing 5+ projects, built with clean modern design and performance optimization.</div><span class="proj-m">Fully Responsive</span></div>
+    <div class="proj"><div class="proj-tag">AI · Python</div><div class="proj-name">AI Chatbot Prototype</div><div class="proj-desc">Conversational AI prototype for student queries, achieving 85% accuracy in user interaction tests.</div><span class="proj-m">85% Accuracy</span></div>
+    <div class="proj"><div class="proj-tag">Hackathon · Team · 48h</div><div class="proj-name">Hackathon Project</div><div class="proj-desc">Built a team project in 48 hours, ranked Top 5 out of 20 teams in a university hackathon.</div><span class="proj-m">Top 5 / 20 Teams</span></div>
+    <div class="proj"><div class="proj-tag">Design · Presentation</div><div class="proj-name">Creative Thinking Presentation</div><div class="proj-desc">Cartoon-style animated PowerPoint for 50+ students. Increased audience participation by 40%.</div><span class="proj-m">40% Engagement Boost</span></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section class="sec" id="services">
+  <div class="reveal"><div class="sec-lbl">What I Offer</div><h2 class="sec-h">Services</h2><div class="sec-bar"></div></div>
+  <div class="srv-grid reveal d1">
+    <div class="srv"><div class="srv-icon">🌐</div><div class="srv-t">Front-End Dev</div><div class="srv-d">Responsive, clean landing pages &amp; websites using HTML, CSS, and JavaScript.</div></div>
+    <div class="srv"><div class="srv-icon">🎮</div><div class="srv-t">Game Development</div><div class="srv-d">2D game design with C++ and SFML — animations, logic, and enemy AI.</div></div>
+    <div class="srv"><div class="srv-icon">🗄️</div><div class="srv-t">Database Design</div><div class="srv-d">ERD design, SQL/PL/SQL, and Oracle DB systems with structured data management.</div></div>
+    <div class="srv"><div class="srv-icon">🎨</div><div class="srv-t">UI/UX Design</div><div class="srv-d">Clean, user-friendly interface mockups and prototypes using Figma.</div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section id="cta">
+  <div class="cta-wrap reveal">
+    <div class="sec-lbl">Let's Build</div>
+    <h2 class="cta-h">Something<br/><span>Together</span></h2>
+    <p class="cta-sub">Whether it's a website, a game, or a brand new idea — I'd love to hear from you and bring it to life.</p>
+    <a href="mailto:malakanwer23@gmail.com" class="cta-email">malakanwer23@gmail.com</a><br/>
+    <div class="btns" style="justify-content:center;margin-top:1rem;">
+      <a href="mailto:malakanwer23@gmail.com" class="btn-p">Send a Message</a>
+      <a href="https://linkedin.com/in/malak-anwer" target="_blank" class="btn-o">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section id="ty">
+  <div class="reveal">
+    <h2 class="ty-h">Thank You ✦</h2>
+    <p class="ty-sub">Thanks for stopping by — let's create something amazing together.</p>
+    <div class="socials">
+      <a href="mailto:malakanwer23@gmail.com" class="soc">Email</a>
+      <a href="https://linkedin.com/in/malak-anwer" target="_blank" class="soc">LinkedIn</a>
+      <a href="tel:+201229121002" class="soc">+20 12 2912 1002</a>
+    </div>
+    <div class="footer">Cairo, Egypt &nbsp;·&nbsp; Malak Anwer &nbsp;·&nbsp; 2025</div>
+  </div>
+</section>
+
+<script>
+/* STARS */
+const sc=document.getElementById('starCanvas');
+const sctx=sc.getContext('2d');
+function rs(){sc.width=window.innerWidth;sc.height=window.innerHeight;}
+rs();window.addEventListener('resize',rs);
+const stars=Array.from({length:130},()=>({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*1.1+0.25,a:Math.random()*Math.PI*2,s:Math.random()*0.012+0.004}));
+(function as(){sctx.clearRect(0,0,sc.width,sc.height);stars.forEach(s=>{s.a+=s.s;sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);sctx.fillStyle=`rgba(192,132,252,${0.12+0.4*Math.abs(Math.sin(s.a))})`;sctx.fill();});requestAnimationFrame(as);})();
+
+/* 3D M */
+const cv=document.getElementById('heroCanvas');
+const ctx=cv.getContext('2d');
+const W=340,H=340,CX=W/2,CY=H/2;
+
+const mPts=[
+  [-70, 70],[-70,-70],[-50,-70],[-28,-42],[0,-10],[28,-42],[50,-70],
+  [70,-70],[70, 70],[50, 70],[50,-24],[16, 22],[0, 8],[-16, 22],[-50,-24],[-50, 70]
+];
+const D=46,N=mPts.length;
+const front=mPts.map(([x,y])=>[x,y,D/2]);
+const back =mPts.map(([x,y])=>[x,y,-D/2]);
+const allV=[...front,...back];
+const faces=[];
+faces.push({idx:Array.from({length:N},(_,i)=>i),col:0});
+faces.push({idx:Array.from({length:N},(_,i)=>N+i).reverse(),col:1});
+for(let i=0;i<N;i++){const j=(i+1)%N;faces.push({idx:[i,j,N+j,N+i],col:2});}
+
+let rotY=0.5,rotX=0.28,velY=0.013,velX=0,drag=false,lx=0,ly=0;
+cv.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;velY=0;velX=0;});
+window.addEventListener('mouseup',()=>drag=false);
+window.addEventListener('mousemove',e=>{if(!drag)return;velY=(e.clientX-lx)*0.009;velX=(e.clientY-ly)*0.006;rotY+=velY;rotX+=velX;lx=e.clientX;ly=e.clientY;});
+cv.addEventListener('touchstart',e=>{drag=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;velY=0;},{passive:true});
+cv.addEventListener('touchend',()=>drag=false);
+cv.addEventListener('touchmove',e=>{if(!drag)return;velY=(e.touches[0].clientX-lx)*0.009;velX=(e.touches[0].clientY-ly)*0.006;rotY+=velY;rotX+=velX;lx=e.touches[0].clientX;ly=e.touches[0].clientY;},{passive:true});
+
+function rv(v,ry,rx){
+  let[x,y,z]=v;
+  let x2=x*Math.cos(ry)+z*Math.sin(ry),z2=-x*Math.sin(ry)+z*Math.cos(ry);
+  let y3=y*Math.cos(rx)-z2*Math.sin(rx),z3=y*Math.sin(rx)+z2*Math.cos(rx);
+  return[x2,y3,z3];
+}
+function pr(v){const fov=500,z=v[2]+340,f=fov/z;return[CX+v[0]*f,CY+v[1]*f,z];}
+
+(function animM(){
+  ctx.clearRect(0,0,W,H);
+  if(!drag){rotY+=velY;velY=velY*0.997+(0.013-velY)*0.003;}
+  const pts=allV.map(v=>pr(rv(v,rotY,rotX)));
+
+  faces.map(f=>{
+    const ps=f.idx.map(i=>pts[i]);
+    const z=ps.reduce((a,p)=>a+p[2],0)/ps.length;
+    const ax=ps[1][0]-ps[0][0],ay=ps[1][1]-ps[0][1];
+    const bx=ps[2][0]-ps[0][0],by=ps[2][1]-ps[0][1];
+    return{...f,ps,z,cross:ax*by-ay*bx};
+  }).sort((a,b)=>b.z-a.z).forEach(({ps,z,cross,col})=>{
+    if(cross>0)return;
+    const t=Math.min(1,Math.max(0,(z-280)/160));
+    ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);
+    for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);
+    ctx.closePath();
+    if(col===0){ctx.fillStyle=`rgba(180,110,255,${0.16+t*0.26})`;ctx.strokeStyle=`rgba(210,150,255,${0.5+t*0.5})`;}
+    else if(col===1){ctx.fillStyle=`rgba(100,70,200,${0.1+t*0.12})`;ctx.strokeStyle=`rgba(140,100,240,${0.3+t*0.3})`;}
+    else{ctx.fillStyle=`rgba(140,90,240,${0.1+t*0.18})`;ctx.strokeStyle=`rgba(185,125,252,${0.2+t*0.55})`;}
+    ctx.fill();ctx.lineWidth=0.9;ctx.stroke();
+  });
+
+  pts.slice(0,N).forEach(p=>{
+    const t=Math.min(1,Math.max(0,(p[2]-280)/160));
+    ctx.beginPath();ctx.arc(p[0],p[1],1.4+t*2.8,0,Math.PI*2);
+    ctx.fillStyle=`rgba(220,170,255,${0.25+t*0.75})`;ctx.fill();
+  });
+
+  const g=ctx.createRadialGradient(CX,CY,0,CX,CY,110);
+  g.addColorStop(0,'rgba(192,132,252,0.05)');g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  requestAnimationFrame(animM);
+})();
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
